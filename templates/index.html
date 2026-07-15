@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Qualifier Bot</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            max-width: 720px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background: #f7f7f8;
+            color: #1a1a1a;
+        }
+        h1 { font-size: 24px; margin-bottom: 4px; }
+        p.subtitle { color: #666; margin-top: 0; margin-bottom: 24px; }
+        textarea {
+            width: 100%;
+            height: 160px;
+            padding: 12px;
+            font-size: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        button {
+            margin-top: 12px;
+            padding: 10px 24px;
+            font-size: 15px;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover { background: #333; }
+        .card {
+            margin-top: 28px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #eee;
+        }
+        .score {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .HOT { background: #ffe4e0; color: #c92a1e; }
+        .WARM { background: #fff4d6; color: #a66a00; }
+        .COLD { background: #e2eefc; color: #1a5faa; }
+        .label { font-size: 13px; text-transform: uppercase; color: #888; margin-top: 16px; margin-bottom: 4px; letter-spacing: 0.5px; }
+        .reply-box {
+            white-space: pre-wrap;
+            background: #fafafa;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        ul { margin: 4px 0; padding-left: 20px; }
+    </style>
+</head>
+<body>
+    <h1>🎯 Lead Qualifier Bot</h1>
+    <p class="subtitle">Paste any inbound inquiry — get a score and a ready-to-send reply.</p>
+
+    <form method="POST">
+        <textarea name="lead_text" placeholder="Paste the lead's email or message here...">{{ lead_text }}</textarea><br>
+        <button type="submit">Qualify Lead</button>
+    </form>
+
+    {% if result %}
+    <div class="card">
+        <span class="score {{ result.score }}">{{ result.score }}</span>
+
+        <div class="label">Reasoning</div>
+        <div>{{ result.reasoning }}</div>
+
+        <div class="label">Key Signals</div>
+        <ul>
+            {% for signal in result.key_signals %}
+            <li>{{ signal }}</li>
+            {% endfor %}
+        </ul>
+
+        <div class="label">Draft Reply</div>
+        <div class="reply-box">{{ result.draft_reply }}</div>
+
+        <div class="label">Persuasion Tactic Used</div>
+        <div>{{ result.persuasion_principle_used }}</div>
+    </div>
+    {% endif %}
+</body>
+</html>
