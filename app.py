@@ -65,6 +65,23 @@ def home():
     return render_template("index.html", result=result, lead_text=lead_text)
 
 
+@app.route("/webhook", methods=["POST"])
+def webhook():
+    """
+    The automatic door. No human fills this out — another app
+    (Google Apps Script, a website form, Zapier, etc.) sends data here
+    directly, gets a JSON answer back instantly.
+    """
+    data = request.get_json(force=True)
+    lead_text = data.get("lead_text", "")
+
+    if not lead_text.strip():
+        return {"error": "No lead_text provided"}, 400
+
+    result = qualify_lead(lead_text)
+    return result  # Flask auto-converts this dict to JSON
+
+
 if __name__ == "__main__":
     # For local testing only. Render will use gunicorn instead (see Procfile).
     port = int(os.environ.get("PORT", 5000))
