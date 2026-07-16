@@ -72,6 +72,7 @@
     <p class="subtitle">Paste any inbound inquiry — get a score and a ready-to-send reply.</p>
 
     <form method="POST">
+        <input type="hidden" name="business_id" value="{{ business_id }}">
         <textarea name="lead_text" placeholder="Paste the lead's email or message here...">{{ lead_text }}</textarea><br>
         <button type="submit">Qualify Lead</button>
     </form>
